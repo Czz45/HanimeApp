@@ -1,4 +1,4 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+﻿import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
@@ -17,8 +17,8 @@ android {
         // Bump both on every release: the in-app updater compares versionName
         // against the latest GitHub tag, and Android refuses a same-or-higher
         // versionCode reinstall over an existing install.
-        versionCode = 20
-        versionName = "1.1.9"
+        versionCode = 21
+        versionName = "1.1.10"
         ndk {
             // The Rust core is prebuilt per ABI and dropped into jniLibs.
             abiFilters += listOf("arm64-v8a", "x86_64")

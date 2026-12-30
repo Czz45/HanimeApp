@@ -510,7 +510,11 @@ pub fn parse_watch(html: &str, id: i64) -> Result<Detail, String> {
             .unwrap_or(false)
     });
     for s in sources {
-        if let Some(src) = attr(parser, s, "src") {
+        // 2026-12: the site moved the stream URL from `src` to `data-src`
+        // (Plyr lazy-loads it). Read either so old and new markup both work.
+        let src = attr(parser, s, "src").filter(|v| !v.is_empty())
+            .or_else(|| attr(parser, s, "data-src"));
+        if let Some(src) = src {
             let q = attr(parser, s, "size")
                 .and_then(|v| v.parse::<u32>().ok())
                 .unwrap_or(0);
